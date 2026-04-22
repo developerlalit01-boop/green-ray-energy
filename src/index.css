@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  --color-primary: #10b981;
+  --color-primary-dark: #059669;
+  --color-primary-light: #d1fae5;
+  --color-secondary: #0f172a;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --shadow-premium: 0 25px 50px -12px rgba(0,0,0,0.08);
+}
+
+@layer base {
+  body {
+    @apply font-sans text-slate-700 bg-white leading-relaxed;
+  }
+  h1, h2, h3, h4 {
+    @apply text-secondary font-extrabold leading-tight;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-7 py-3.5 rounded-xl font-bold cursor-pointer transition-all duration-300 inline-flex items-center justify-center gap-2.5 text-base;
+  }
+  .btn-primary {
+    @apply bg-primary text-white shadow-[0_4px_14px_0_rgba(16,185,129,0.39)] hover:bg-primary-dark hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(16,185,129,0.23)];
+  }
+  .btn-outline {
+    @apply bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-white;
+  }
+  
+  .section-head {
+    @apply mb-10;
+  }
+  .section-head span {
+    @apply text-primary font-extrabold uppercase text-[0.85rem] tracking-[2.5px] block mb-3;
+  }
+  .section-head h2 {
+    @apply text-[3rem] font-extrabold text-secondary max-md:text-[2rem];
+  }
+}
+
+.glass {
+  @apply bg-white/95 backdrop-blur-md border border-slate-200;
+}
